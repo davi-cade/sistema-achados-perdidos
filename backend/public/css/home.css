@@ -83,13 +83,19 @@ body {
     flex-direction: column;
     justify-content: space-between;
     padding: 10px 30px 30px 30px;
+
+    background-image: url("../Imagens/fundoHome.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .apresentacao h1 {
-    font-size: 50px;
+    font-size: 60px;
     line-height: 1.1;
     margin-bottom: 5px;
     max-width: 900px;
+    color: white;
 }
 
 .secao-achados {
