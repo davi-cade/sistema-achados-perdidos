@@ -13,11 +13,47 @@ app.use(express.static("public"))
 // Permitindo o recebimento de dados em JSON
 app.use(express.json())
 
-// Registrando a rota de consulta de pertences
+// Registrando as rotas do sistema
 app.get('/pertences', obtem_pertences)
+app.post('/pertences', cadastra_pertences)
+
+
+// Função responsável por cadastrar pertences
+async function cadastra_pertences(req, res) {
+
+    // Aguardando a conexão com o banco
+    const db = await dbPromise
+
+    // Recebendo os dados enviados na requisição
+    const nome = req.body.nome
+    const descricao = req.body.descricao
+    const categoria = req.body.categoria
+    const local = req.body.local
+    const data = req.body.data
+    const horario = req.body.horario
+    const imagem = req.body.imagem
+    const tipo = req.body.tipo
+    const usuario_id = req.body.usuario_id
+
+    // Inserindo os dados na tabela pertences
+    await db.run(
+        `INSERT INTO pertences
+        (nome, descricao, categoria, local, data,
+        horario, imagem, tipo, usuario_id)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [nome, descricao, categoria, local, data,
+        horario, imagem, tipo, usuario_id]
+    )
+
+    // Retornando uma mensagem de sucesso
+    return res.status(201).json({
+        mensagem: "Objeto adicionado com sucesso"
+    })
+}
 
 // Função responsável por consultar os pertences
 async function obtem_pertences(req, res) {
+
     // Aguardando a conexão com o banco
     const db = await dbPromise
 
@@ -27,6 +63,8 @@ async function obtem_pertences(req, res) {
     // Retornando os dados em JSON
     return res.json(resultado)
 }
+
+
 
 // Iniciando o servidor na porta 9000
 app.listen(9000, () => console.log("Executando na porta 9000..."))
