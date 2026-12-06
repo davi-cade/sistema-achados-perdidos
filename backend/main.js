@@ -16,6 +16,7 @@ app.use(express.json())
 // Registrando as rotas do sistema
 app.get('/pertences', obtem_pertences)
 app.post('/pertences', cadastra_pertences)
+app.get('/pertences/:id', obtem_pertence)
 app.post('/login', realiza_login)
 
 // Função responsável por cadastrar pertences
@@ -62,6 +63,32 @@ async function obtem_pertences(req, res) {
 
     // Retornando os dados em JSON
     return res.json(resultado)
+}
+
+// Função responsável por consultar um pertence pelo ID
+async function obtem_pertence(req, res) {
+
+    // Aguardando a conexão com o banco
+    const db = await dbPromise
+
+    // Recebendo o ID informado na URL
+    const id = req.params.id
+
+    // Buscando o pertence no banco de dados
+    const pertence = await db.get(
+        "SELECT * FROM pertences WHERE id = ?",
+        [id]
+    )
+
+    // Verificando se o pertence existe
+    if (!pertence) {
+        return res.status(404).json({
+            mensagem: "Pertence não encontrado"
+        })
+    }
+
+    // Retornando os dados do pertence
+    return res.json(pertence)
 }
 
 // Função responsável pelo login do usuário
