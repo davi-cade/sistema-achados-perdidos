@@ -1,36 +1,32 @@
-// Importando o elemento express para o arquivo main.js
+// Importando o Express
 import express from 'express'
 
-// Criando um objeto do express
+// Importando a conexão com o banco de dados
+import { dbPromise } from './database/db.js'
+
+// Criando o objeto do Express
 const app = express()
 
-const pertences = [
-    {nome: "Oculos"}, 
-    {nome: "Fone"}
-]
-
+// Disponibilizando os arquivos do front-end
 app.use(express.static("public"))
+
+// Permitindo o recebimento de dados em JSON
 app.use(express.json())
 
-// Registrando uma Rota /livros
-// GET -> Obter algo
+// Registrando a rota de consulta de pertences
 app.get('/pertences', obtem_pertences)
-app.post('/pertences', cadastra_pertences)
 
-//Requisição -> {"nome": "XPTO"} (corpo da requisição) -> body
-function cadastra_pertences(req, res) {
-    const n = req.body.nome
-    pertences.push({nome: n})
+// Função responsável por consultar os pertences
+async function obtem_pertences(req, res) {
+    // Aguardando a conexão com o banco
+    const db = await dbPromise
 
-    return res.status(201).json({mensagem: "Objeto adicionado com sucesso"})
+    // Consultando todos os pertences cadastrados
+    const resultado = await db.all("SELECT * FROM pertences")
 
+    // Retornando os dados em JSON
+    return res.json(resultado)
 }
 
-//req -> Objeto da requisição
-// res -> Objeto da resposta
-function obtem_pertences(req, res) {
-    return res.json(pertences)
-}
-
-// Liberando a porta 9000 do meu computador
+// Iniciando o servidor na porta 9000
 app.listen(9000, () => console.log("Executando na porta 9000..."))
