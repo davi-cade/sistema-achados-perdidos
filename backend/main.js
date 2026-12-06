@@ -16,7 +16,7 @@ app.use(express.json())
 // Registrando as rotas do sistema
 app.get('/pertences', obtem_pertences)
 app.post('/pertences', cadastra_pertences)
-
+app.post('/login', realiza_login)
 
 // Função responsável por cadastrar pertences
 async function cadastra_pertences(req, res) {
@@ -64,7 +64,37 @@ async function obtem_pertences(req, res) {
     return res.json(resultado)
 }
 
+// Função responsável pelo login do usuário
+async function realiza_login(req, res) {
 
+    // Aguardando a conexão com o banco
+    const db = await dbPromise
+
+    // Recebendo a matrícula e a senha
+    const matricula = req.body.matricula
+    const senha = req.body.senha
+
+    // Buscando o usuário no banco de dados
+    const usuario = await db.get(
+        `SELECT id, nome, matricula, turma, telefone, email, tipo
+        FROM usuarios
+        WHERE matricula = ? AND senha_hash = ?`,
+        [matricula, senha]
+    )
+
+    // Verificando se o usuário foi encontrado
+    if (!usuario) {
+        return res.status(401).json({
+            mensagem: "Matrícula ou senha incorreta"
+        })
+    }
+
+    // Retornando os dados do usuário
+    return res.status(200).json({
+        mensagem: "Login realizado com sucesso",
+        usuario: usuario
+    })
+}
 
 // Iniciando o servidor na porta 9000
 app.listen(9000, () => console.log("Executando na porta 9000..."))
