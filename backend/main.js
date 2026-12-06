@@ -1,4 +1,5 @@
-// Importando o Express
+
+ // Importando o Express
 import express from 'express'
 
 // Importando a conexão com o banco de dados
@@ -57,6 +58,21 @@ async function obtem_pertences(req, res) {
 
     // Aguardando a conexão com o banco
     const db = await dbPromise
+
+    // Recebendo a categoria informada na URL
+    const categoria = req.query.categoria
+
+    // Verificando se foi informada uma categoria
+    if (categoria) {
+
+        // Consultando os pertences da categoria informada
+        const resultado = await db.all(
+            "SELECT * FROM pertences WHERE categoria = ?",
+            [categoria]
+        )
+
+        return res.json(resultado)
+    }
 
     // Consultando todos os pertences cadastrados
     const resultado = await db.all("SELECT * FROM pertences")
