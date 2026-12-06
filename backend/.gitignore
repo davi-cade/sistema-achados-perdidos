@@ -1,0 +1,9 @@
+# Dependências do Node.js
+backend/node_modules/
+
+# Banco de dados local
+backend/database/SAP.db
+backend/database/SAP.db-*
+
+# Arquivos do macOS
+.DS_Store
