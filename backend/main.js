@@ -67,17 +67,19 @@ async function obtem_pertences(req, res) {
     // Verificando se foi informada uma categoria
     if (categoria) {
 
-        // Consultando os pertences da categoria informada
+        // Consultando os pertences pendentes da categoria
         const resultado = await db.all(
-            "SELECT * FROM pertences WHERE categoria = ?",
+            "SELECT * FROM pertences WHERE categoria = ? AND status = 'pendente'",
             [categoria]
         )
 
         return res.json(resultado)
     }
 
-    // Consultando todos os pertences cadastrados
-    const resultado = await db.all("SELECT * FROM pertences")
+    // Consultando somente os pertences pendentes
+    const resultado = await db.all(
+        "SELECT * FROM pertences WHERE status = 'pendente'"
+    )
 
     // Retornando os dados em JSON
     return res.json(resultado)
