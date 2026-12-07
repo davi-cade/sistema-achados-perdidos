@@ -7,16 +7,18 @@ import { randomInt, randomUUID } from 'node:crypto'
 import express from 'express'
 
 // Importando a conexão com o banco de dados
-import { dbPromise } from './database/db.js'
+import { dbPromise, prepararFotoPerfil } from './database/db.js'
 
 // Criando o objeto do Express
+await prepararFotoPerfil()
+
 const app = express()
 
 // Disponibilizando os arquivos do front-end
 app.use(express.static("public"))
 
 // Permitindo o recebimento de dados em JSON
-app.use(express.json())
+app.use(express.json({ limit: "5mb" }))
 
 // Registrando as rotas do sistema
 app.get('/feed', obtem_feed)
@@ -25,6 +27,7 @@ app.post('/pertences', cadastra_pertences)
 app.get('/pertences/:id', obtem_pertence)
 app.put('/pertences/:id', atualiza_status)
 app.post('/login', realiza_login)
+app.post('/cadastro', cadastra_usuario)
 app.post('/recuperar-senha', solicitar_recuperacao)
 app.post('/validar-codigo', validar_codigo)
 app.post('/nova-senha', alterar_senha)
@@ -162,7 +165,7 @@ async function realiza_login(req, res) {
 
     // Buscando o usuário no banco de dados
     const usuario = await db.get(
-        `SELECT id, nome, matricula, turma, telefone, email, tipo
+        `SELECT id, nome, matricula, turma, telefone, email, tipo, foto
         FROM usuarios
         WHERE matricula = ? AND senha_hash = ?`,
         [matricula, senha]
@@ -426,4 +429,85 @@ async function alterar_senha(req, res) {
     return res.json({
         mensagem: "Senha alterada com sucesso"
     })
+}
+
+
+// Função responsável pelo cadastro de usuários
+async function cadastra_usuario(req, res) {
+
+    const db = await dbPromise
+
+    const { nome, matricula, turma, telefone, email, senha, foto } = req.body
+
+    // Verificando os campos obrigatórios
+    const campos = [nome, matricula, turma, telefone, email, senha]
+
+    if (campos.some(campo =>
+        typeof campo !== "string" || !campo.trim())) {
+
+        return res.status(400).json({
+            mensagem: "Preencha todos os campos obrigatórios"
+        })
+    }
+
+    // Verificando a senha
+    if (senha.trim().length < 6) {
+        return res.status(400).json({
+            mensagem: "A senha deve possuir pelo menos seis caracteres"
+        })
+    }
+
+    // Verificando a foto obrigatória e o tamanho máximo
+    if (typeof foto !== "string" ||
+        !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(foto) ||
+        foto.length > 2800000) {
+
+        return res.status(400).json({
+            mensagem: "Selecione uma foto JPG, PNG ou WebP de até 2 MB"
+        })
+    }
+
+    // Verificando se a matrícula ou o e-mail já existe
+    const existente = await db.get(
+        "SELECT id FROM usuarios WHERE matricula = ? OR LOWER(email) = LOWER(?)",
+        [matricula.trim(), email.trim()]
+    )
+
+    if (existente) {
+        return res.status(409).json({
+            mensagem: "Matrícula ou e-mail já cadastrado"
+        })
+    }
+
+    // Cadastrando o usuário sempre como aluno
+    try {
+        await db.run(
+            `INSERT INTO usuarios
+            (nome, matricula, turma, telefone, email, senha_hash, foto, tipo)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+                nome.trim(),
+                matricula.trim(),
+                turma.trim(),
+                telefone.trim(),
+                email.trim(),
+                senha,
+                foto,
+                "aluno"
+            ]
+        )
+
+        return res.status(201).json({
+            mensagem: "Cadastro realizado com sucesso"
+        })
+
+    } catch (erro) {
+        if (erro.code === "SQLITE_CONSTRAINT") {
+            return res.status(409).json({
+                mensagem: "Matrícula já cadastrada"
+            })
+        }
+
+        throw erro
+    }
 }

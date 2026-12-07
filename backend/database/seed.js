@@ -63,6 +63,7 @@ async function criar_tabela_usuarios() {
         nome TEXT NOT NULL,
         matricula TEXT NOT NULL UNIQUE,
         senha_hash TEXT NOT NULL,
+        foto TEXT,
         turma TEXT,
         telefone TEXT,
         email TEXT,

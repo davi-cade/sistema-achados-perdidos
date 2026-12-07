@@ -21,3 +21,18 @@ await db.run("PRAGMA foreign_keys = ON")
 
 // Exportando a conexão para utilizar em outros arquivos
 export { dbPromise }
+
+// Adicionando a coluna de foto aos bancos já existentes
+async function prepararFotoPerfil() {
+    const db = await dbPromise
+
+    const colunas = await db.all("PRAGMA table_info(usuarios)")
+
+    if (colunas.length > 0 &&
+        !colunas.some(coluna => coluna.name === "foto")) {
+
+        await db.run("ALTER TABLE usuarios ADD COLUMN foto TEXT")
+    }
+}
+
+export { prepararFotoPerfil }

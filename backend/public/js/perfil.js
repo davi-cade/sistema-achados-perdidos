@@ -120,3 +120,22 @@ async function carregarMeusRegistros() {
 // Executando as funções ao abrir a página
 carregarPerfil()
 carregarMeusRegistros()
+
+
+// Exibindo a foto de perfil cadastrada
+if (usuario && usuario.foto) {
+
+    const espacoFoto =
+        document.querySelector(".foto-placeholder")
+
+    if (espacoFoto) {
+        const imagem = document.createElement("img")
+
+        imagem.src = usuario.foto
+        imagem.alt = "Foto de perfil de " + usuario.nome
+        imagem.className = "foto-placeholder"
+        imagem.style.objectFit = "cover"
+
+        espacoFoto.replaceWith(imagem)
+    }
+}

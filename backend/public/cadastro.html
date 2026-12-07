@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achados e Perdidos - Cadastro</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/cadastro.css">
+</head>
+
+<body>
+<main class="pagina-login pagina-cadastro">
+    <section class="login-container" aria-labelledby="titulo-login">
+        <h1 id="titulo-login">Crie sua conta</h1>
+        <p>Preencha seus dados para continuar</p>
+
+        
+<form class="form-login" id="form-cadastro">
+
+    <div class="campo-formulario">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" required>
+    </div>
+
+    <div class="campo-formulario">
+        <label for="matricula">Matrícula</label>
+        <input type="text" id="matricula" required>
+    </div>
+
+    <div class="campo-formulario">
+        <label for="turma">Turma</label>
+        <input type="text" id="turma" required>
+    </div>
+
+    <div class="campo-formulario">
+        <label for="telefone">Telefone</label>
+        <input type="tel" id="telefone" required>
+    </div>
+
+    <div class="campo-formulario">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" required>
+    </div>
+
+    <div class="campo-formulario">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha"
+               minlength="6" required>
+    </div>
+
+    <div class="campo-formulario">
+        <label for="confirmar-senha">Confirmar senha</label>
+        <input type="password" id="confirmar-senha" required>
+    </div>
+
+    <div class="campo-formulario">
+        <label for="foto">Foto de perfil</label>
+        <input type="file" id="foto"
+               accept="image/jpeg,image/png,image/webp" required>
+    </div>
+
+    <button type="submit">Cadastrar</button>
+</form>
+
+
+        <p class="recuperar-senha">Já possui uma conta? <a href="index.html">Entrar</a></p>
+    </section>
+
+    <div class="imagem-login" aria-hidden="true">
+        <img src="Imagens/quadrinho/quadrinho 4 SAP.png" alt="">
+    </div>
+</main>
+
+<!-- Importando o JavaScript responsável pelo login -->
+<script src="js/cadastro.js"></script>
+</body>
+</html>

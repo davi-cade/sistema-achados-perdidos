@@ -1,0 +1,24 @@
+
+.pagina-cadastro {
+    height: auto;
+    min-height: 100vh;
+}
+
+.pagina-cadastro .login-container {
+    height: auto;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.pagina-cadastro .form-login {
+    gap: 10px;
+}
+
+.pagina-cadastro .campo-formulario {
+    margin-bottom: 5px;
+}
+
+.pagina-cadastro input[type="file"] {
+    height: auto;
+    font-size: 14px;
+}
