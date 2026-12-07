@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -9,28 +10,21 @@
 <body>
 <main class="pagina-achados">
     <section class="busca-e-categorias" aria-label="Busca e categorias">
-        <input class="campo-busca" type="search" name="busca" aria-label="Buscar pertence">
+        <input class="campo-busca" type="search" name="busca" id="busca" aria-label="Buscar pertence">
 
         <nav class="categorias" aria-label="Categorias de pertences">
-            <a class="categoria ativa" href="#">todos</a>
-            <a class="categoria" href="#">eletrônicos</a>
-            <a class="categoria" href="#">roupas</a>
-            <a class="categoria" href="#">acessórios</a>
-            <a class="categoria" href="#">outros</a>
+            <a class="categoria ativa" href="#" data-categoria="todos">todos</a>
+            <a class="categoria" href="#" data-categoria="Eletrônicos">eletrônicos</a>
+            <a class="categoria" href="#" data-categoria="Roupas">roupas</a>
+            <a class="categoria" href="#" data-categoria="Acessórios">acessórios</a>
+            <a class="categoria" href="#" data-categoria="Outros">outros</a>
         </nav>
     </section>
 
-    <section class="grade-objetos" aria-label="Pertences encontrados">
-            <a class="card-objeto" href="detalhes.html" aria-label="Ver detalhes do pertence 1"><span class="imagem-placeholder"></span></a>
-            <a class="card-objeto" href="detalhes.html" aria-label="Ver detalhes do pertence 2"><span class="imagem-placeholder"></span></a>
-            <a class="card-objeto" href="detalhes.html" aria-label="Ver detalhes do pertence 3"><span class="imagem-placeholder"></span></a>
-            <a class="card-objeto" href="detalhes.html" aria-label="Ver detalhes do pertence 4"><span class="imagem-placeholder"></span></a>
-            <a class="card-objeto" href="detalhes.html" aria-label="Ver detalhes do pertence 5"><span class="imagem-placeholder"></span></a>
-            <a class="card-objeto" href="detalhes.html" aria-label="Ver detalhes do pertence 6"><span class="imagem-placeholder"></span></a>
-            <a class="card-objeto" href="detalhes.html" aria-label="Ver detalhes do pertence 7"><span class="imagem-placeholder"></span></a>
-            <a class="card-objeto" href="detalhes.html" aria-label="Ver detalhes do pertence 8"><span class="imagem-placeholder"></span></a>
+    <section class="grade-objetos" id="grade-objetos" aria-label="Pertences encontrados">
     </section>
 </main>
+
 <footer class="rodape">
     <div class="rodape-colunas">
         <section class="rodape-coluna">
@@ -59,7 +53,7 @@
             <h2>Minha conta</h2>
             <a href="meus-registros.html">Meu perfil</a>
             <a href="meus-registros.html">Meus registros</a>
-            <a href="index.html">Sair</a>
+            <a href="index.html" class="sair">Sair</a>
         </section>
     </div>
 
@@ -71,5 +65,9 @@
     <p class="rodape-institucional">Sistema de Achados e Perdidos Institucional &nbsp;&nbsp;&nbsp;&nbsp; Secretaria &amp; Inspetoria Escolar • Acesso Seguro por Matrícula</p>
     <p class="rodape-direitos">© 2026 — Todos os direitos reservados.</p>
 </footer>
+
+<script src="js/usuario.js"></script>
+<script src="js/achados.js"></script>
+
 </body>
 </html>
