@@ -47,6 +47,17 @@ async function cadastra_pertences(req, res) {
     const data = req.body.data
     const horario = req.body.horario
     const imagem = req.body.imagem
+
+    // Validando a imagem do pertence
+    if (typeof imagem !== "string" ||
+        !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(imagem) ||
+        imagem.length > 2800000) {
+
+        return res.status(400).json({
+            mensagem: "Selecione uma foto JPG, PNG ou WebP de até 2 MB"
+        })
+    }
+
     const tipo = req.body.tipo
     const usuario_id = req.body.usuario_id
 

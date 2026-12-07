@@ -17,6 +17,26 @@ async function cadastraPerda(evento) {
     }
 
     // Coletando os dados preenchidos no formulário
+    // Verificando a imagem selecionada
+    const arquivo = document.querySelector("#imagem").files[0]
+
+    if (!arquivo) {
+        alert("Selecione uma foto do pertence")
+        return
+    }
+
+    const formatos = ["image/jpeg", "image/png", "image/webp"]
+
+    if (!formatos.includes(arquivo.type)) {
+        alert("Selecione uma imagem JPG, PNG ou WebP")
+        return
+    }
+
+    if (arquivo.size > 2 * 1024 * 1024) {
+        alert("A imagem deve possuir no máximo 2 MB")
+        return
+    }
+
     const pertence = {
         nome: document.querySelector("#nome-objeto").value.trim(),
         categoria: document.querySelector("#categoria").value,
@@ -34,6 +54,10 @@ async function cadastraPerda(evento) {
     botao.disabled = true
 
     try {
+
+        // Adicionando a imagem aos dados do pertence
+        pertence.imagem = await converterImagem(arquivo)
+
 
         // Enviando os dados para o back-end
         const resposta = await fetch("/pertences", {
@@ -68,4 +92,21 @@ async function cadastraPerda(evento) {
         // Liberando novamente o botão de cadastro
         botao.disabled = false
     }
+}
+
+
+// Convertendo a imagem do pertence para Base64
+function converterImagem(arquivo) {
+    return new Promise(function(resolve, reject) {
+
+        const leitor = new FileReader()
+
+        leitor.onload = function() {
+            resolve(leitor.result)
+        }
+
+        leitor.onerror = reject
+
+        leitor.readAsDataURL(arquivo)
+    })
 }
