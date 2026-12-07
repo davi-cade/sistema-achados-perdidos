@@ -1,5 +1,5 @@
 
- // Importando o Express
+// Importando o Express
 import express from 'express'
 
 // Importando a conexão com o banco de dados
@@ -19,6 +19,7 @@ app.get('/pertences', obtem_pertences)
 app.post('/pertences', cadastra_pertences)
 app.get('/pertences/:id', obtem_pertence)
 app.post('/login', realiza_login)
+app.get('/meus-registros/:id', obtem_meus_registros)
 
 // Função responsável por cadastrar pertences
 async function cadastra_pertences(req, res) {
@@ -137,6 +138,25 @@ async function realiza_login(req, res) {
         mensagem: "Login realizado com sucesso",
         usuario: usuario
     })
+}
+
+// Função responsável por consultar os registros de um usuário
+async function obtem_meus_registros(req, res) {
+
+    // Aguardando a conexão com o banco
+    const db = await dbPromise
+
+    // Recebendo o ID do usuário
+    const id = req.params.id
+
+    // Consultando os pertences cadastrados pelo usuário
+    const resultado = await db.all(
+        "SELECT * FROM pertences WHERE usuario_id = ?",
+        [id]
+    )
+
+    // Retornando os registros do usuário
+    return res.json(resultado)
 }
 
 // Iniciando o servidor na porta 9000
