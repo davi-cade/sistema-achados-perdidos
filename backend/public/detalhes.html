@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -11,31 +12,31 @@
 
 <main class="pagina-detalhes">
     <section class="imagem-do-objeto" aria-label="Imagem do objeto">
-        <div class="imagem-placeholder"></div>
+        <div class="imagem-placeholder" id="imagem"></div>
     </section>
 
     <section class="informacoes-objeto">
-        <h1>Garrafa vermelha</h1>
-        <p class="categoria-objeto">outros</p>
+        <h1 id="nome">Carregando...</h1>
+        <p class="categoria-objeto" id="categoria"></p>
 
         <div class="informacao">
             <h2>Encontrado em:</h2>
-            <p>01/10/2026 às 15:47</p>
+            <p id="data"></p>
         </div>
 
         <div class="informacao">
             <h2>Local:</h2>
-            <p>Bloco B, sala 11</p>
+            <p id="local"></p>
         </div>
 
         <div class="informacao">
             <h2>Descrição:</h2>
-            <p>Garrafa vermelha com tampa cinza e adesivos</p>
+            <p id="descricao"></p>
         </div>
 
         <div class="acoes-objeto">
-            <button type="button">pertence a mim</button>
-            <button type="button">conheço o dono</button>
+            <button type="button" id="pertence-a-mim" disabled>pertence a mim</button>
+            <button type="button" id="conheco-dono" disabled>conheço o dono</button>
         </div>
     </section>
 </main>
@@ -44,5 +45,9 @@
     <span>Sistema de Achados e Perdidos Institucional</span>
     <span>Secretaria &amp; Inspetoria Escolar • Acesso Seguro por Matrícula</span>
 </footer>
+
+<script src="js/usuario.js"></script>
+<script src="js/detalhes.js"></script>
+
 </body>
 </html>
