@@ -178,7 +178,7 @@ async function realiza_login(req, res) {
     const usuario = await db.get(
         `SELECT id, nome, matricula, turma, telefone, email, tipo, foto
         FROM usuarios
-        WHERE matricula = ? AND senha_hash = ?`,
+        WHERE matricula COLLATE NOCASE = ? AND senha_hash = ?`,
         [matricula, senha]
     )
 
@@ -313,7 +313,7 @@ async function solicitar_recuperacao(req, res) {
 
     // Verificando se os dados correspondem ao usuário
     const usuario = await db.get(
-        "SELECT id FROM usuarios WHERE matricula = ? AND email = ?",
+        "SELECT id FROM usuarios WHERE matricula COLLATE NOCASE = ? AND email = ?",
         [matricula, email]
     )
 
@@ -480,7 +480,7 @@ async function cadastra_usuario(req, res) {
 
     // Verificando se a matrícula ou o e-mail já existe
     const existente = await db.get(
-        "SELECT id FROM usuarios WHERE matricula = ? OR LOWER(email) = LOWER(?)",
+        "SELECT id FROM usuarios WHERE matricula COLLATE NOCASE = ? OR LOWER(email) = LOWER(?)",
         [matricula.trim(), email.trim()]
     )
 
