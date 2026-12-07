@@ -18,6 +18,7 @@ app.use(express.json())
 app.get('/pertences', obtem_pertences)
 app.post('/pertences', cadastra_pertences)
 app.get('/pertences/:id', obtem_pertence)
+app.put('/pertences/:id', atualiza_status)
 app.post('/login', realiza_login)
 app.get('/meus-registros/:id', obtem_meus_registros)
 
@@ -157,6 +158,64 @@ async function obtem_meus_registros(req, res) {
 
     // Retornando os registros do usuário
     return res.json(resultado)
+}
+
+// Função responsável por atualizar o status de um pertence
+async function atualiza_status(req, res) {
+
+    // Aguardando a conexão com o banco
+    const db = await dbPromise
+
+    // Recebendo o ID do pertence
+    const id = req.params.id
+
+    // Recebendo o novo status e o ID do usuário
+    const status = req.body.status
+    const usuario_id = req.body.usuario_id
+
+    // Buscando o usuário no banco de dados
+    const usuario = await db.get(
+        "SELECT * FROM usuarios WHERE id = ?",
+        [usuario_id]
+    )
+
+    // Verificando se o usuário é um funcionário
+    if (!usuario || usuario.tipo !== "funcionario") {
+        return res.status(403).json({
+            mensagem: "Apenas funcionários podem atualizar o status"
+        })
+    }
+
+    // Verificando se o status informado é válido
+    if (status !== "pendente" && status !== "devolvido") {
+        return res.status(400).json({
+            mensagem: "Status inválido"
+        })
+    }
+
+    // Buscando o pertence no banco de dados
+    const pertence = await db.get(
+        "SELECT * FROM pertences WHERE id = ?",
+        [id]
+    )
+
+    // Verificando se o pertence existe
+    if (!pertence) {
+        return res.status(404).json({
+            mensagem: "Pertence não encontrado"
+        })
+    }
+
+    // Atualizando o status do pertence
+    await db.run(
+        "UPDATE pertences SET status = ? WHERE id = ?",
+        [status, id]
+    )
+
+    // Retornando uma mensagem de sucesso
+    return res.json({
+        mensagem: "Status atualizado com sucesso"
+    })
 }
 
 // Iniciando o servidor na porta 9000
