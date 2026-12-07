@@ -107,3 +107,11 @@ async function carregarFeed() {
 
 
 carregarFeed()
+
+
+// Acesso ao painel administrativo
+const linkAdmin = document.querySelector("#link-admin")
+
+if (linkAdmin && usuario && usuario.tipo === "funcionario") {
+    linkAdmin.hidden = false
+}

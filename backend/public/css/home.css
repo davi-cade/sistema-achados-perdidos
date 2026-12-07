@@ -312,3 +312,8 @@ body {
     background-color: #e0eaf9;
     color: #234c82;
 }
+
+
+#link-admin[hidden] {
+    display: none;
+}

@@ -1,0 +1,52 @@
+
+#busca,
+#filtro {
+    width: 100%;
+    font-size: 16px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+}
+
+.voltar-home {
+    color: #111;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.foto-registro {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.acoes-registro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.acoes-registro button,
+.acoes-registro a {
+    background-color: #47722a;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    padding: 10px 14px;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.acoes-registro button:hover,
+.acoes-registro a:hover {
+    background-color: #36591f;
+}
+
+.acoes-registro button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}

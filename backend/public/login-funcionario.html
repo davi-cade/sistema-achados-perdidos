@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achados e Perdidos - Login do funcionário</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+<main class="pagina-login">
+    <section class="login-container" aria-labelledby="titulo-login">
+        <h1 id="titulo-login">Acesso do funcionário</h1>
+        <p>Acesse sua conta para continuar</p>
+
+        <form class="form-login" id="form-login">
+            <div class="campo-formulario">
+                <label for="matricula">Matrícula</label>
+                <input type="text" id="matricula" name="matricula" autocomplete="username" required>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+            </div>
+
+            <button type="submit">Entrar</button>
+
+            <!-- Mensagem de erro do login -->
+            <p id="mensagem" role="alert" style="color: red;"></p>
+        </form>
+
+    <p class="recuperar-senha">
+        <a href="index.html">Voltar ao login</a>
+    </p>
+
+        
+
+        
+    </section>
+
+    <div class="imagem-login" aria-hidden="true">
+        <img src="Imagens/quadrinho/quadrinho 4 SAP.png" alt="">
+    </div>
+</main>
+
+<!-- Importando o JavaScript responsável pelo login -->
+<script src="js/login-funcionario.js"></script>
+</body>
+</html>
