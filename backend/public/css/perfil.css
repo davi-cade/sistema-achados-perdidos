@@ -103,3 +103,95 @@ body {
     border-radius: 14px;
     width: 100%;
 }
+
+
+.perfil-usuario {
+    min-width: 0;
+    margin-right: 24px;
+}
+
+.dados-lista {
+    overflow-wrap: anywhere;
+}
+
+.lista-registros {
+    min-height: 0;
+    overflow-y: auto;
+    color: white;
+}
+
+.registro-item {
+    display: block;
+    height: auto;
+    min-height: 180px;
+    flex-shrink: 0;
+    padding: 20px;
+    color: #111;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.registro-item:hover {
+    background-color: #eeeeee;
+}
+
+.registro-item h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.registro-item p {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.situacao-card {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 5px 12px;
+    margin-top: 8px;
+    border-radius: 12px;
+}
+
+.situacao-perdido {
+    background-color: #fbe2df;
+    color: #932e26;
+}
+
+.situacao-encontrado {
+    background-color: #e2efd9;
+    color: #315b20;
+}
+
+.situacao-devolvido {
+    background-color: #e0eaf9;
+    color: #234c82;
+}
+
+@media (max-width: 800px) {
+    body {
+        height: auto;
+    }
+
+    .pagina-perfil {
+        height: auto;
+        min-height: 100vh;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .perfil-usuario {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .painel-registros {
+        height: auto;
+        width: 100%;
+    }
+
+    .dados-lista {
+        font-size: 18px;
+    }
+}

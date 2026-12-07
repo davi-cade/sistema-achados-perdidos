@@ -11,27 +11,30 @@
 <main class="pagina-perfil">
     <section class="perfil-usuario" aria-label="Informações do Usuário">
         <div class="foto-placeholder"></div>
-        <h1 class="nome-usuario">Lucas Silva</h1>
-        <ul class="dados-lista">
-            <li><strong>Curso:</strong> ADS</li>
-            <li><strong>Turno:</strong> Noturno</li>
-            <li><strong>Turma:</strong> 5º período</li>
-            <li><strong>Telefone:</strong> 11 98888-7777</li>
-            <li><strong>Matrícula:</strong> 20261FIT999</li>
-        </ul>
+        <h1 class="nome-usuario" id="nome-usuario">Carregando...</h1>
+        
+<ul class="dados-lista">
+    <li><strong>Matrícula:</strong> <span id="matricula"></span></li>
+    <li><strong>Turma:</strong> <span id="turma"></span></li>
+    <li><strong>Telefone:</strong> <span id="telefone"></span></li>
+    <li><strong>E-mail:</strong> <span id="email"></span></li>
+    <li><strong>Tipo de usuário:</strong> <span id="tipo-usuario"></span></li>
+</ul>
 
-        <a href="index.html" class="botao-sair">Sair</a>
+
+        <a href="index.html" class="botao-sair sair">Sair</a>
     </section>
 
     <section class="painel-registros" aria-label="Seus registros">
         <h2>Meus registros</h2>
         
-        <div class="lista-registros">
-            <div class="registro-item"></div>
-            <div class="registro-item"></div>
-            <div class="registro-item"></div>
-        </div>
-    </section>
+        
+<div class="lista-registros" id="lista-registros">
+</div>
+</section>
+
 </main>
+<script src="js/usuario.js"></script>
+<script src="js/perfil.js"></script>
 </body>
 </html>
