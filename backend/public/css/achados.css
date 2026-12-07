@@ -179,3 +179,68 @@ body {
         grid-template-columns: repeat(3, 1fr);
     }
 }
+
+
+.grade-objetos .card-objeto {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: white;
+    color: #111;
+    aspect-ratio: auto;
+    min-height: 280px;
+}
+
+.grade-objetos .imagem-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 150px;
+    color: #666;
+    border-radius: 0;
+}
+
+.grade-objetos .imagem-pertence {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.grade-objetos .informacoes-card {
+    padding: 15px;
+    background-color: white;
+}
+
+.grade-objetos .informacoes-card h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.grade-objetos .informacoes-card p {
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.situacao-card {
+    display: inline-block;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.situacao-perdido {
+    background-color: #fbe2df;
+    color: #932e26;
+}
+
+.situacao-encontrado {
+    background-color: #e2efd9;
+    color: #315b20;
+}
+
+.situacao-devolvido {
+    background-color: #e0eaf9;
+    color: #234c82;
+}

@@ -15,30 +15,44 @@
         <div class="imagem-placeholder" id="imagem"></div>
     </section>
 
-    <section class="informacoes-objeto">
-        <h1 id="nome">Carregando...</h1>
-        <p class="categoria-objeto" id="categoria"></p>
+    
+<section class="informacoes-objeto">
+    <h1 id="nome">Carregando...</h1>
+    <p class="categoria-objeto" id="categoria"></p>
 
-        <div class="informacao">
-            <h2>Encontrado em:</h2>
-            <p id="data"></p>
-        </div>
+    <div class="informacao">
+        <h2>Situação:</h2>
+        <p id="situacao"></p>
+    </div>
 
-        <div class="informacao">
-            <h2>Local:</h2>
-            <p id="local"></p>
-        </div>
+    <div class="informacao">
+        <h2>Data informada no registro:</h2>
+        <p id="data"></p>
+    </div>
 
-        <div class="informacao">
-            <h2>Descrição:</h2>
-            <p id="descricao"></p>
-        </div>
+    <div class="informacao">
+        <h2>Local:</h2>
+        <p id="local"></p>
+    </div>
 
-        <div class="acoes-objeto">
-            <button type="button" id="pertence-a-mim" disabled>pertence a mim</button>
-            <button type="button" id="conheco-dono" disabled>conheço o dono</button>
-        </div>
-    </section>
+    <div class="informacao">
+        <h2>Descrição:</h2>
+        <p id="descricao"></p>
+    </div>
+
+    <div class="acoes-objeto">
+        <button id="meu" type="button" hidden>
+            Pertence a mim
+        </button>
+
+        <button id="conheco" type="button" hidden>
+            Conheço o dono
+        </button>
+
+        <button id="atualizar" type="button" hidden></button>
+    </div>
+</section>
+
 </main>
 
 <footer class="rodape">

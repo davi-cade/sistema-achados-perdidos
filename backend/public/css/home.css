@@ -107,7 +107,7 @@ body {
     font-size: 20px;
     font-weight: bold;
     margin-bottom: 8px;
-    text-transform: lowercase;
+    text-transform: none;
 }
 
 .lista-cards {
@@ -274,4 +274,41 @@ body {
     .rodape-colunas {
         gap: 12px;
     }
+}
+
+#lista-feed {
+    margin-bottom: 25px;
+}
+
+#ver-mais {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#ver-mais[hidden] {
+    display: none;
+}
+
+.situacao-card {
+    display: inline-block;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.situacao-perdido {
+    background-color: #fbe2df;
+    color: #932e26;
+}
+
+.situacao-encontrado {
+    background-color: #e2efd9;
+    color: #315b20;
+}
+
+.situacao-devolvido {
+    background-color: #e0eaf9;
+    color: #234c82;
 }

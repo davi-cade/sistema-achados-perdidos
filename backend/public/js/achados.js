@@ -1,116 +1,58 @@
 
-// Obtendo os elementos da página
-const grade = document.getElementById("grade-objetos")
-const busca = document.getElementById("busca")
+// Selecionando os elementos originais da página
+const lista = document.querySelector(".grade-objetos")
+const busca = document.querySelector(".campo-busca")
 const categorias = document.querySelectorAll(".categoria")
 
-// Armazenando os pertences recebidos do backend
 let pertences = []
+let categoriaSelecionada = "todos"
 
-// Definindo a categoria inicial
-let categoria_selecionada = "todos"
+// Verificando se o usuário acessou pelo link "ver mais"
+const parametros = new URLSearchParams(window.location.search)
+const feedCompleto = parametros.get("feed") === "todos"
 
-// Função responsável por consultar os pertences
-async function carregar_pertences() {
-
-    try {
-
-        // Consultando a rota do backend
-        const resposta = await fetch("/pertences")
-
-        if (!resposta.ok) {
-            throw new Error("Erro ao consultar pertences")
-        }
-
-        // Convertendo a resposta em um array de objetos
-        pertences = await resposta.json()
-
-        // Exibindo os pertences na página
-        exibir_pertences()
-
-    } catch (erro) {
-
-        grade.textContent = "Erro ao carregar os pertences."
-        console.log(erro)
-
-    }
+// Padronizando os textos para facilitar a pesquisa
+function normalizar(texto) {
+    return String(texto || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim()
 }
 
-// Função responsável por exibir e filtrar os pertences
-function exibir_pertences() {
-
-    // Limpando os cards da pesquisa anterior
-    grade.innerHTML = ""
-
-    // Obtendo o texto digitado no campo de pesquisa
-    const texto = busca.value.toLowerCase().trim()
-
-    // Percorrendo os pertences cadastrados
-    for (const pertence of pertences) {
-
-        // Exibindo somente os pertences encontrados e pendentes
-        if (pertence.tipo !== "encontrado" || pertence.status !== "pendente") {
-            continue
-        }
-
-        // Verificando a categoria selecionada
-        if (categoria_selecionada !== "todos" &&
-            pertence.categoria !== categoria_selecionada) {
-            continue
-        }
-
-        // Verificando se o texto pesquisado está no nome ou descrição
-        if (!pertence.nome.toLowerCase().includes(texto) &&
-            !pertence.descricao.toLowerCase().includes(texto)) {
-            continue
-        }
-
-        // Adicionando o card na página
-        grade.appendChild(criar_card(pertence))
-
+// Identificando a situação atual do pertence
+function identificarSituacao(pertence) {
+    if (pertence.status === "devolvido") {
+        return "devolvido"
     }
 
-    // Exibindo uma mensagem caso não existam resultados
-    if (grade.children.length === 0) {
-        grade.textContent = "Nenhum pertence encontrado."
-    }
-
+    return pertence.tipo
 }
 
-// Função responsável por criar os cards
-function criar_card(pertence) {
-
+// Criando os cards com os dados do banco
+function criarCard(pertence) {
     const card = document.createElement("a")
 
     card.className = "card-objeto"
     card.href = "detalhes.html?id=" + pertence.id
-    card.setAttribute("aria-label", "Ver detalhes de " + pertence.nome)
 
-    // Verificando se o pertence possui imagem
+    const imagem = document.createElement(
+        pertence.imagem ? "img" : "span"
+    )
+
+    imagem.className = pertence.imagem
+        ? "imagem-pertence"
+        : "imagem-placeholder"
+
     if (pertence.imagem) {
-
-        const imagem = document.createElement("img")
-
         imagem.src = pertence.imagem
         imagem.alt = pertence.nome
-        imagem.className = "imagem-placeholder"
-
-        card.appendChild(imagem)
-
     } else {
-
-        const imagem = document.createElement("span")
-
-        imagem.className = "imagem-placeholder"
         imagem.textContent = "Sem imagem"
-
-        card.appendChild(imagem)
-
     }
 
-    // Criando as informações do pertence
-    const informacoes = document.createElement("div")
-    informacoes.className = "informacoes-card"
+    const info = document.createElement("div")
+    info.className = "informacoes-card"
 
     const nome = document.createElement("h3")
     nome.textContent = pertence.nome
@@ -121,46 +63,111 @@ function criar_card(pertence) {
     const local = document.createElement("p")
     local.textContent = "Local: " + pertence.local
 
-    informacoes.appendChild(nome)
-    informacoes.appendChild(categoria)
-    informacoes.appendChild(local)
+    // Exibindo a situação do objeto
+    const situacao = identificarSituacao(pertence)
 
-    card.appendChild(informacoes)
+    const etiqueta = document.createElement("p")
+    etiqueta.className = "situacao-card situacao-" + situacao
+    etiqueta.textContent =
+        situacao.charAt(0).toUpperCase() + situacao.slice(1)
+
+    info.append(nome, categoria, local, etiqueta)
+    card.append(imagem, info)
 
     return card
-
 }
 
-// Executando a pesquisa sempre que o usuário digitar
-busca.addEventListener("input", exibir_pertences)
+// Aplicando os filtros de categoria e pesquisa
+function filtrarPertences() {
+    const pesquisa = normalizar(busca.value)
 
-// Percorrendo os botões de categorias
-for (const categoria of categorias) {
+    const resultado = pertences.filter(function(pertence) {
 
-    categoria.addEventListener("click", function(evento) {
+        const categoriaCorreta =
+            categoriaSelecionada === "todos" ||
+            normalizar(pertence.categoria) === categoriaSelecionada
 
-        // Impedindo o comportamento padrão do link
-        evento.preventDefault()
+        const texto = normalizar(
+            pertence.nome + " " +
+            pertence.descricao + " " +
+            pertence.categoria + " " +
+            pertence.local
+        )
 
-        // Removendo o destaque da categoria anterior
-        for (const item of categorias) {
-            item.classList.remove("ativa")
-        }
+        const pesquisaCorreta = texto.includes(pesquisa)
 
-        // Destacando a categoria selecionada
-        categoria.classList.add("ativa")
-
-        // Obtendo a categoria escolhida
-        categoria_selecionada = categoria.dataset.categoria
-
-        // Atualizando os cards
-        exibir_pertences()
-
+        return categoriaCorreta && pesquisaCorreta
     })
 
+    // Exibindo os resultados sem modificar a ordem
+    lista.innerHTML = ""
+
+    if (resultado.length === 0) {
+        lista.textContent = "Nenhum pertence encontrado."
+        return
+    }
+
+    for (const pertence of resultado) {
+        lista.append(criarCard(pertence))
+    }
 }
 
-// Carregando os pertences caso exista um usuário identificado
-if (usuario) {
-    carregar_pertences()
+// Atualizando a categoria selecionada
+categorias.forEach(function(categoria) {
+    categoria.addEventListener("click", function(evento) {
+        evento.preventDefault()
+
+        categorias.forEach(function(item) {
+            item.classList.remove("ativa")
+        })
+
+        categoria.classList.add("ativa")
+
+        categoriaSelecionada = normalizar(
+            categoria.textContent
+        )
+
+        filtrarPertences()
+    })
+})
+
+// Filtrando enquanto o usuário digita
+busca.addEventListener("input", filtrarPertences)
+
+// Consultando os registros do banco de dados
+async function carregarPertences() {
+    if (!usuario) return
+
+    try {
+        const resposta = await fetch("/feed")
+
+        if (!resposta.ok) {
+            throw new Error("Falha ao carregar os registros")
+        }
+
+        pertences = await resposta.json()
+
+        // Pelo menu original, mostramos somente os achados disponíveis
+        if (!feedCompleto) {
+            pertences = pertences.filter(function(pertence) {
+                return pertence.tipo === "encontrado" &&
+                       pertence.status === "pendente"
+            })
+        } else {
+            document.title = "Achados e Perdidos - Todos os pertences"
+        }
+
+        // Garantindo que o último cadastro apareça primeiro
+        pertences.sort(function(a, b) {
+            return b.id - a.id
+        })
+
+        filtrarPertences()
+
+    } catch (erro) {
+        lista.textContent = "Erro ao carregar os pertences."
+        console.log(erro)
+    }
 }
+
+carregarPertences()

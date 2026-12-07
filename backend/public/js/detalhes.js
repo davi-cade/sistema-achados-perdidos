@@ -1,106 +1,147 @@
 
-// Obtendo o ID do pertence informado na URL
-const parametros = new URLSearchParams(window.location.search)
-const id = parametros.get("id")
+// Obtendo o ID do pertence pela URL
+const idPertence = new URLSearchParams(
+    window.location.search
+).get("id")
 
-// Função responsável por carregar os detalhes do pertence
-async function carregar_detalhes() {
+const botaoAtualizar = document.querySelector("#atualizar")
+const botaoMeu = document.querySelector("#meu")
+const botaoConheco = document.querySelector("#conheco")
 
-    // Verificando se foi informado um ID válido
-    if (!id || !Number.isInteger(Number(id)) || Number(id) <= 0) {
-
-        document.getElementById("nome").textContent = "Pertence não informado"
-        return
-
-    }
+// Consultando os dados do pertence
+async function carregarDetalhes() {
+    if (!usuario) return
 
     try {
+        const resposta = await fetch("/pertences/" + idPertence)
 
-        // Consultando o pertence pelo ID no backend
-        const resposta = await fetch("/pertences/" + id)
-
-        // Verificando se o pertence existe
         if (!resposta.ok) {
-
-            document.getElementById("nome").textContent = "Pertence não encontrado"
-            return
-
+            throw new Error("Pertence não encontrado")
         }
 
-        // Convertendo a resposta em um objeto JavaScript
         const pertence = await resposta.json()
 
-        // Preenchendo as informações na página
-        document.getElementById("nome").textContent = pertence.nome
-        document.getElementById("categoria").textContent = pertence.categoria
-        document.getElementById("local").textContent = pertence.local
-        document.getElementById("descricao").textContent = pertence.descricao
+        document.querySelector("#nome").textContent =
+            pertence.nome
 
-        // Convertendo a data para o formato brasileiro
-        let data = pertence.data.split("-").reverse().join("/")
+        document.querySelector("#categoria").textContent =
+            pertence.categoria
 
-        // Adicionando o horário caso esteja cadastrado
-        if (pertence.horario) {
-            data = data + " às " + pertence.horario
-        }
+        document.querySelector("#descricao").textContent =
+            pertence.descricao
 
-        document.getElementById("data").textContent = data
+        document.querySelector("#local").textContent =
+            pertence.local
 
-        // Obtendo o espaço destinado à imagem
-        const imagem = document.getElementById("imagem")
+        // Formatando a data
+        const data = pertence.data.split("-").reverse().join("/")
 
-        // Verificando se existe uma imagem cadastrada
+        document.querySelector("#data").textContent =
+            data + (pertence.horario ? " às " + pertence.horario : "")
+
+        // Identificando a situação atual
+        const situacao = pertence.status === "devolvido"
+            ? "devolvido"
+            : pertence.tipo
+
+        document.querySelector("#situacao").textContent =
+            situacao.charAt(0).toUpperCase() + situacao.slice(1)
+
+        // Exibindo a imagem quando existir
         if (pertence.imagem) {
+            const imagem = document.createElement("img")
 
-            imagem.style.backgroundImage = `url("${pertence.imagem}")`
-            imagem.style.backgroundSize = "cover"
-            imagem.style.backgroundPosition = "center"
+            imagem.className = "imagem-placeholder"
+            imagem.style.objectFit = "cover"
+            imagem.src = pertence.imagem
+            imagem.alt = pertence.nome
 
-            imagem.setAttribute("role", "img")
-            imagem.setAttribute("aria-label", pertence.nome)
+            const placeholder =
+                document.querySelector(".imagem-placeholder")
 
-        } else {
-
-            // Mantendo o espaço original quando não existe imagem
-            imagem.textContent = "Sem imagem"
-            imagem.style.display = "flex"
-            imagem.style.alignItems = "center"
-            imagem.style.justifyContent = "center"
-
+            if (placeholder) {
+                placeholder.replaceWith(imagem)
+            }
         }
 
-        // Liberando os botões apenas para achados disponíveis
-        if (pertence.tipo === "encontrado" && pertence.status === "pendente") {
+        // Exibindo as ações disponíveis
+        botaoMeu.hidden = situacao !== "encontrado"
 
-            document.getElementById("pertence-a-mim").disabled = false
-            document.getElementById("conheco-dono").disabled = false
+        botaoConheco.hidden = situacao === "devolvido"
 
+        botaoConheco.textContent = situacao === "perdido"
+            ? "Encontrei o objeto"
+            : "Conheço o dono"
+
+        // Mostrando o botão de atualização somente ao funcionário
+        botaoAtualizar.hidden =
+            usuario.tipo !== "funcionario" ||
+            situacao === "devolvido"
+
+        if (!botaoAtualizar.hidden) {
+            const novoStatus = situacao === "perdido"
+                ? "encontrado"
+                : "devolvido"
+
+            botaoAtualizar.textContent =
+                "Marcar como " + novoStatus
+
+            botaoAtualizar.onclick = function() {
+                atualizarSituacao(novoStatus)
+            }
         }
 
     } catch (erro) {
+        document.querySelector("#nome").textContent =
+            erro.message
+    }
+}
 
-        document.getElementById("nome").textContent = "Erro ao carregar pertence"
-        console.log(erro)
+// Atualizando a situação no banco de dados
+async function atualizarSituacao(status) {
 
+    if (!confirm("Confirma marcar como " + status + "?")) {
+        return
     }
 
+    botaoAtualizar.disabled = true
+
+    try {
+        const resposta = await fetch("/pertences/" + idPertence, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                status: status,
+                usuario_id: usuario.id
+            })
+        })
+
+        const resultado = await resposta.json()
+
+        if (!resposta.ok) {
+            alert(resultado.mensagem)
+            return
+        }
+
+        window.location.reload()
+
+    } catch (erro) {
+        alert("Não foi possível atualizar a situação.")
+
+    } finally {
+        botaoAtualizar.disabled = false
+    }
 }
 
-// Orientando o aluno a procurar a instituição
-document.getElementById("pertence-a-mim").addEventListener("click", function() {
-
-    alert("Procure a secretaria ou inspetoria para confirmar que o pertence é seu.")
-
+// Orientando os alunos sobre a devolução
+botaoMeu.addEventListener("click", function() {
+    alert("Procure a instituição para confirmar a propriedade.")
 })
 
-// Orientando o aluno que conhece o proprietário
-document.getElementById("conheco-dono").addEventListener("click", function() {
-
-    alert("Informe ao proprietário que o pertence está registrado no sistema.")
-
+botaoConheco.addEventListener("click", function() {
+    alert("Entre em contato com a instituição para informar sobre o objeto.")
 })
 
-// Carregando os detalhes caso exista um usuário identificado
-if (usuario) {
-    carregar_detalhes()
-}
+carregarDetalhes()
