@@ -39,6 +39,42 @@ async function cadastra_pertences(req, res) {
     const tipo = req.body.tipo
     const usuario_id = req.body.usuario_id
 
+    // Verificando os campos obrigatórios
+    if (!nome || !descricao || !categoria || !local ||
+        !data || !tipo || !usuario_id) {
+
+        return res.status(400).json({
+            mensagem: "Preencha todos os campos obrigatórios"
+        })
+    }
+
+    // Verificando o tipo do pertence
+    if (tipo !== "perdido" && tipo !== "encontrado") {
+        return res.status(400).json({
+            mensagem: "Tipo de pertence inválido"
+        })
+    }
+
+    // Buscando o usuário no banco de dados
+    const usuario = await db.get(
+        "SELECT * FROM usuarios WHERE id = ?",
+        [usuario_id]
+    )
+
+    // Verificando se o usuário existe
+    if (!usuario) {
+        return res.status(404).json({
+            mensagem: "Usuário não encontrado"
+        })
+    }
+
+    // Verificando a permissão para cadastrar objetos encontrados
+    if (tipo === "encontrado" && usuario.tipo !== "funcionario") {
+        return res.status(403).json({
+            mensagem: "Apenas funcionários podem cadastrar objetos encontrados"
+        })
+    }
+
     // Inserindo os dados na tabela pertences
     await db.run(
         `INSERT INTO pertences
@@ -46,7 +82,7 @@ async function cadastra_pertences(req, res) {
         horario, imagem, tipo, usuario_id)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [nome, descricao, categoria, local, data,
-        horario, imagem, tipo, usuario_id]
+        horario || null, imagem || null, tipo, usuario_id]
     )
 
     // Retornando uma mensagem de sucesso
