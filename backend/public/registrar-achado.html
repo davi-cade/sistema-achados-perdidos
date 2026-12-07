@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achados e Perdidos - Registrar achado</title>
+    <link rel="stylesheet" href="css/registrar-perda.css">
+</head>
+
+<body>
+<main class="pagina-registrar-perda">
+    <section class="registro-perda" aria-labelledby="titulo-registro">
+        <div class="cabecalho">
+            <a class="logo" href="home.html"><img src="Imagens/Logo.svg" alt="Logo do Sistema de Achados e Perdidos"></a>
+            <h1 id="titulo-registro">Registrar pertence encontrado</h1>
+        </div>
+
+        <form id="form-registro">
+            <p>Informe os dados do pertence encontrado</p>
+
+            <div class="campo-formulario">
+                <label for="nome-objeto">Nome do objeto</label>
+                <input type="text" id="nome-objeto" name="nome-objeto" required>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="categoria">Categoria</label>
+                <select id="categoria" name="categoria" required>
+                    <option value="" selected disabled></option>
+                    <option value="Materiais escolares">Materiais escolares</option>
+                    <option value="Eletrônicos">Eletrônicos</option>
+                    <option value="Roupas">Roupas</option>
+                    <option value="Acessórios">Acessórios</option>
+                    <option value="Outros">Outros</option>
+                </select>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="descricao">Descrição</label>
+                <input type="text" id="descricao" name="descricao" required>
+            </div>
+
+            <div class="linha-campos">
+                <div class="campo-formulario">
+                    <label for="data-perda">Data em que encontrou o pertence</label>
+                    <input type="date" id="data-perda" name="data-perda" required>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="local-perda">Local onde encontrou o pertence</label>
+                    <input type="text" id="local-perda" name="local-perda" required>
+                </div>
+            </div>
+
+            <button type="submit">Registrar achado</button>
+        </form>
+
+        <p class="aviso-registro">Entregue o pertence encontrado à instituição para que ele possa ser devolvido ao proprietário.</p>
+    </section>
+</main>
+
+<script src="js/usuario.js"></script>
+<script src="js/registrar-achado.js"></script>
+
+</body>
+</html>

@@ -69,12 +69,7 @@ async function cadastra_pertences(req, res) {
         })
     }
 
-    // Verificando a permissão para cadastrar objetos encontrados
-    if (tipo === "encontrado" && usuario.tipo !== "funcionario") {
-        return res.status(403).json({
-            mensagem: "Apenas funcionários podem cadastrar objetos encontrados"
-        })
-    }
+
 
     // Inserindo os dados na tabela pertences
     await db.run(
