@@ -1,4 +1,8 @@
 
+// Importando funções nativas para gerar códigos de recuperação
+import { randomInt, randomUUID } from 'node:crypto'
+
+
 // Importando o Express
 import express from 'express'
 
@@ -21,6 +25,9 @@ app.post('/pertences', cadastra_pertences)
 app.get('/pertences/:id', obtem_pertence)
 app.put('/pertences/:id', atualiza_status)
 app.post('/login', realiza_login)
+app.post('/recuperar-senha', solicitar_recuperacao)
+app.post('/validar-codigo', validar_codigo)
+app.post('/nova-senha', alterar_senha)
 app.get('/meus-registros/:id', obtem_meus_registros)
 
 // Função responsável por cadastrar pertences
@@ -277,4 +284,146 @@ async function obtem_feed(req, res) {
         "SELECT * FROM pertences ORDER BY id DESC"
     )
     return res.json(resultado)
+}
+
+
+// Armazenando temporariamente os códigos de recuperação
+const codigosRecuperacao = new Map()
+
+// Solicitando a recuperação da senha
+async function solicitar_recuperacao(req, res) {
+    const db = await dbPromise
+
+    const matricula = req.body.matricula
+    const email = req.body.email
+
+    // Verificando se os dados correspondem ao usuário
+    const usuario = await db.get(
+        "SELECT id FROM usuarios WHERE matricula = ? AND email = ?",
+        [matricula, email]
+    )
+
+    if (!usuario) {
+        return res.status(404).json({
+            mensagem: "Matrícula ou e-mail não encontrado"
+        })
+    }
+
+    // Removendo códigos antigos ou expirados
+    for (const [chave, registro] of codigosRecuperacao) {
+        if (registro.usuario_id === usuario.id ||
+            Date.now() > registro.validade) {
+            codigosRecuperacao.delete(chave)
+        }
+    }
+
+    // Gerando um código de seis dígitos
+    const codigo = String(randomInt(100000, 1000000))
+
+    const solicitacao = randomUUID()
+
+    // Guardando o código com validade de cinco minutos
+    codigosRecuperacao.set(solicitacao, {
+        usuario_id: usuario.id,
+        codigo: codigo,
+        validade: Date.now() + 5 * 60 * 1000,
+        tentativas: 0,
+        validado: false
+    })
+
+    // Simulando o envio do e-mail para o projeto acadêmico
+    console.log("Código de recuperação:", codigo)
+
+    return res.json({
+        mensagem: "Código gerado com sucesso",
+        solicitacao: solicitacao
+    })
+}
+
+// Verificando o código informado pelo usuário
+function validar_codigo(req, res) {
+    const solicitacao = req.body.solicitacao
+    const codigo = req.body.codigo
+
+    const registro = codigosRecuperacao.get(solicitacao)
+
+    // Verificando a validade do código
+    if (!registro || Date.now() > registro.validade) {
+        codigosRecuperacao.delete(solicitacao)
+
+        return res.status(400).json({
+            mensagem: "Código expirado. Solicite novamente."
+        })
+    }
+
+    if (registro.validado) {
+        return res.status(400).json({
+            mensagem: "Este código já foi utilizado."
+        })
+    }
+
+    // Limitando a quantidade de tentativas
+    registro.tentativas++
+
+    if (registro.codigo !== String(codigo)) {
+
+        if (registro.tentativas >= 5) {
+            codigosRecuperacao.delete(solicitacao)
+        }
+
+        return res.status(400).json({
+            mensagem: "Código incorreto"
+        })
+    }
+
+    // Gerando uma autorização para alterar a senha
+    registro.validado = true
+    registro.autorizacao = randomUUID()
+
+    return res.json({
+        mensagem: "Código validado com sucesso",
+        autorizacao: registro.autorizacao
+    })
+}
+
+// Salvando a nova senha no banco de dados
+async function alterar_senha(req, res) {
+    const solicitacao = req.body.solicitacao
+    const autorizacao = req.body.autorizacao
+    const senha = req.body.senha
+
+    const registro = codigosRecuperacao.get(solicitacao)
+
+    // Verificando se o código foi validado
+    if (!registro ||
+        !registro.validado ||
+        registro.autorizacao !== autorizacao ||
+        Date.now() > registro.validade) {
+
+        return res.status(400).json({
+            mensagem: "Solicitação de recuperação inválida ou expirada"
+        })
+    }
+
+    // Verificando se a nova senha é válida
+    if (typeof senha !== "string" || senha.trim().length < 6) {
+        return res.status(400).json({
+            mensagem: "A senha deve possuir pelo menos seis caracteres"
+        })
+    }
+
+    // Invalidando a autorização para impedir sua reutilização
+    codigosRecuperacao.delete(solicitacao)
+
+    const db = await dbPromise
+
+    // Atualizando a senha do usuário no SQLite
+    await db.run(
+        "UPDATE usuarios SET senha_hash = ? WHERE id = ?",
+        [senha, registro.usuario_id]
+    )
+
+    return res.json({
+        mensagem: "Senha alterada com sucesso"
+    })
 }
