@@ -13,23 +13,32 @@
         <h1 id="titulo-login">BEM VINDO(A)</h1>
         <p>acesse sua conta para continuar</p>
 
-        <form class="form-login" action="home.html">
+        <form class="form-login" id="form-login">
             <div class="campo-formulario">
                 <label for="matricula">matricula</label>
                 <input type="text" id="matricula" name="matricula" autocomplete="username" required>
             </div>
+
             <div class="campo-formulario">
                 <label for="senha">senha</label>
                 <input type="password" id="senha" name="senha" autocomplete="current-password" required>
             </div>
+
             <button type="submit">ENTRAR</button>
+
+            <!-- Mensagem de erro do login -->
+            <p id="mensagem" role="alert" style="color: red;"></p>
         </form>
 
         <p class="recuperar-senha">esqueceu a senha?<a href="recuperar-senha.html">recupere aqui!</a></p>
     </section>
+
     <div class="imagem-login" aria-hidden="true">
         <img src="Imagens/quadrinho/quadrinho 4 SAP.png" alt="">
     </div>
 </main>
+
+<!-- Importando o JavaScript responsável pelo login -->
+<script src="js/login.js"></script>
 </body>
 </html>
