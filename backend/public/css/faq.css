@@ -1,7 +1,8 @@
 body {
     font-family: Arial, sans-serif;
     margin: 0;
-    background-color: white;
+    background-color: rgb(254, 255, 240);
+;
 
     height: 100vh;
     width: 100%;
@@ -15,11 +16,13 @@ header {
     display: flex;
     align-items: center;
     padding: 30px 60px;
+    gap: 10px;
 }
 
-.logo {
-    width: 150px;
-    margin-right: 25px;
+.logo img {
+    width: auto;
+    height: 100px;
+    display: block;
 }
 
 h1 {
@@ -31,7 +34,7 @@ h1 {
 }
 
 .pergunta {
-    background-color: #eeeeee;
+    background-color: #47722a;
     min-height: 80px;
     border-radius: 30px;
     padding: 20px 30px;
@@ -41,11 +44,13 @@ h1 {
 .pergunta h2 {
     font-size: 25px;
     margin: 0 0 10px 0;
+    color: white;
 }
 
 .pergunta p {
     margin: 0;
     font-size: 20px;
+    color: white;
 }
 
 footer {

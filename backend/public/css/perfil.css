@@ -15,7 +15,7 @@ body {
 }
 
 .pagina-perfil {
-    background-color: #ffffff;
+    background-color: rgb(254, 255, 240);
     width: 100%;
     height: 100vh;
     padding: 24px;
@@ -76,7 +76,7 @@ body {
     height: 90%;
     width: 70%;
 
-    background-color: #e6e6e6;
+    background-color: #47722a;
     border-radius: 16px;
     padding: 24px;
     display: flex;
@@ -87,7 +87,7 @@ body {
 .painel-registros h2 {
     font-size: 30px;
     font-weight: bold;
-    color: #000000;
+    color: #ffffff;
 }
 
 .lista-registros {

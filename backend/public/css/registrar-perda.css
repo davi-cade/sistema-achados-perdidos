@@ -6,30 +6,24 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #202020;
+    background-color: rgb(254, 255, 240); /* era #202020 */
     color: #111;
 
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     width: 100%;
-    height: 100%;
+    height: 100vh;
 }
 
 .cabecalho {
     width: 100%;
-    height: 160px;
-    background-color: white;
+    height: 100px;
+    flex-shrink: 0; /* não deixa o cabeçalho encolher */
+    background-color: rgb(254, 255, 240);
 
     display: flex;
     align-items: center;
     padding: 0 15px;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
 }
 
 .logo img {
@@ -45,26 +39,31 @@ body {
 }
 
 .pagina-registrar-perda {
-    width: 100%;
-    height: 100vh;
-    background-color: white;
-    padding: 5px 15px 12px;
+    width: auto;
+    margin: 0 10px;
+    background-color: rgb(254, 255, 240);
 }
 
 .registro-perda {
     width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.registro-perda > p {
+.registro-perda > form> p {
     font-size: 20px;
     margin-bottom: 5px;
 }
 
-.campo-formulario {
+.registro-perda form {
     display: flex;
     flex-direction: column;
-
-    margin-bottom: 6px;
+    justify-content: center;
+    width: 60%;
+    gap: 20px;
 }
 
 .campo-formulario label {
@@ -76,12 +75,11 @@ body {
 .campo-formulario input,
 .campo-formulario select {
     width: 100%;
-    height: 50px;
+    height: 60px;
 
     border: none;
     border-radius: 6px;
     background-color: #d9d9d9;
-    padding: 0 7px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 10px;
     outline: none;
@@ -94,15 +92,13 @@ body {
 
 .linha-campos {
     display: grid;
-
     grid-template-columns: 1fr 1fr;
-
-    gap: 10px;
+    gap: 15px;
 }
 
 .registro-perda button {
     width: 100%;
-    height: 50px;
+    height: 60px;
 
     border: none;
     border-radius: 6px;
@@ -119,21 +115,17 @@ body {
 
 .aviso-registro {
     text-align: center;
-
-    font-size: 15px !important;
-
-    margin-top: 7px !important;
-    margin-bottom: 0;
+    font-size: 20px !important;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
     .cabecalho,
     .pagina-registrar-perda {
         width: 100%;
     }
 
-    .cabecalho {
-        margin-top: 0;
+    .registro-perda form {
+        width: 90%;
     }
 
     .cabecalho h1 {
