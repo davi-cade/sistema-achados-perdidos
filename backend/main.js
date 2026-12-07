@@ -15,6 +15,7 @@ app.use(express.static("public"))
 app.use(express.json())
 
 // Registrando as rotas do sistema
+app.get('/feed', obtem_feed)
 app.get('/pertences', obtem_pertences)
 app.post('/pertences', cadastra_pertences)
 app.get('/pertences/:id', obtem_pertence)
@@ -199,62 +200,86 @@ async function obtem_meus_registros(req, res) {
 }
 
 // Função responsável por atualizar o status de um pertence
+
 async function atualiza_status(req, res) {
 
     // Aguardando a conexão com o banco
     const db = await dbPromise
 
-    // Recebendo o ID do pertence
+    // Recebendo os dados da requisição
     const id = req.params.id
-
-    // Recebendo o novo status e o ID do usuário
     const status = req.body.status
     const usuario_id = req.body.usuario_id
 
-    // Buscando o usuário no banco de dados
+    // Verificando se o usuário é um funcionário
     const usuario = await db.get(
         "SELECT * FROM usuarios WHERE id = ?",
         [usuario_id]
     )
 
-    // Verificando se o usuário é um funcionário
     if (!usuario || usuario.tipo !== "funcionario") {
         return res.status(403).json({
-            mensagem: "Apenas funcionários podem atualizar o status"
+            mensagem: "Apenas funcionários podem atualizar a situação"
         })
     }
 
-    // Verificando se o status informado é válido
-    if (status !== "pendente" && status !== "devolvido") {
-        return res.status(400).json({
-            mensagem: "Status inválido"
-        })
-    }
-
-    // Buscando o pertence no banco de dados
+    // Verificando se o pertence existe
     const pertence = await db.get(
         "SELECT * FROM pertences WHERE id = ?",
         [id]
     )
 
-    // Verificando se o pertence existe
     if (!pertence) {
         return res.status(404).json({
             mensagem: "Pertence não encontrado"
         })
     }
 
-    // Atualizando o status do pertence
-    await db.run(
-        "UPDATE pertences SET status = ? WHERE id = ?",
-        [status, id]
-    )
+    let resultado
 
-    // Retornando uma mensagem de sucesso
+    // Atualizando um pertence perdido para encontrado
+    if (status === "encontrado") {
+        resultado = await db.run(
+            "UPDATE pertences SET tipo = 'encontrado' WHERE id = ? AND tipo = 'perdido' AND status = 'pendente'",
+            [id]
+        )
+    }
+
+    // Marcando um pertence encontrado como devolvido
+    else if (status === "devolvido") {
+        resultado = await db.run(
+            "UPDATE pertences SET status = 'devolvido' WHERE id = ? AND tipo = 'encontrado' AND status = 'pendente'",
+            [id]
+        )
+    }
+
+    else {
+        return res.status(400).json({
+            mensagem: "Status inválido"
+        })
+    }
+
+    // Verificando se a alteração foi realizada
+    if (resultado.changes === 0) {
+        return res.status(409).json({
+            mensagem: "Alteração não permitida"
+        })
+    }
+
     return res.json({
-        mensagem: "Status atualizado com sucesso"
+        mensagem: "Situação atualizada com sucesso"
     })
 }
 
+
 // Iniciando o servidor na porta 9000
 app.listen(9000, () => console.log("Executando na porta 9000..."))
+
+// Consultando todo o histórico por ordem de cadastro
+async function obtem_feed(req, res) {
+    const db = await dbPromise
+    const resultado = await db.all(
+        "SELECT * FROM pertences ORDER BY id DESC"
+    )
+    return res.json(resultado)
+}
