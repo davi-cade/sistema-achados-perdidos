@@ -13,11 +13,14 @@
     <section class="apresentacao">
         <div class="header">
             <a class="logo" href="home.html"><img src="Imagens/Logo_branca.svg" alt="logo"></a>
+
             <div class="menu-superior">
                 <a href="achados.html"><img src="Imagens/Buscar.svg"></a>
                 <a href="perfil.html"><img src="Imagens/Perfil.svg"></a>
+
                 <details class="menu-lateral">
                     <summary aria-label="Abrir menu"><img src="Imagens/todosPertences.svg"></summary>
+
                     <nav aria-label="Menu principal">
                         <a href="achados.html">pertences encontrados</a>
                         <a href="registrar-perda.html">registrar perda</a>
@@ -30,6 +33,7 @@
                 </details>
             </div>
         </div>
+
         <section>
             <h1>Encontre objetos<br>com mais facilidade através das categorias, informações e imagens dos pertences registrados.</h1>
         </section>
@@ -37,20 +41,18 @@
 
     <section class="secao-achados" aria-labelledby="titulo-24h">
         <h2 id="titulo-24h">ultimas 24h</h2>
-        <div class="lista-cards">
-            <a class="card-objeto" href="detalhes.html" aria-label="Ver detalhes do pertence"><span class="imagem-placeholder"></span></a>
-            <a class="card-objeto" href="detalhes.html" aria-label="Ver detalhes do pertence"><span class="imagem-placeholder"></span></a>
-            <a class="card-objeto" href="detalhes.html" aria-label="Ver detalhes do pertence"><span class="imagem-placeholder"></span></a>
-        </div>
+
+        <!-- Os cards serão inseridos pelo JavaScript -->
+        <div class="lista-cards" id="lista-24h"></div>
+
     </section>
 
     <section class="secao-achados" aria-labelledby="titulo-semana">
-        <h2 id="titulo-semana">essa semana</h2>
-        <div class="lista-cards">
-            <a class="card-objeto" href="detalhes.html" aria-label="Ver detalhes do pertence"><span class="imagem-placeholder"></span></a>
-            <a class="card-objeto" href="detalhes.html" aria-label="Ver detalhes do pertence"><span class="imagem-placeholder"></span></a>
-            <a class="card-objeto" href="detalhes.html" aria-label="Ver detalhes do pertence"><span class="imagem-placeholder"></span></a>
-        </div>
+        <h2 id="titulo-semana">últimos 7 dias</h2>
+
+        <!-- Os cards serão inseridos pelo JavaScript -->
+        <div class="lista-cards" id="lista-semana"></div>
+
         <a class="ver-mais" href="achados.html">ver mais</a>
     </section>
 </main>
@@ -96,8 +98,11 @@
     <p class="rodape-direitos">© 2026 — Todos os direitos reservados.</p>
 </footer>
 
-<!-- Importando o JavaScript responsável pelo usuário logado -->
+<!-- Identificação do usuário logado -->
 <script src="js/usuario.js"></script>
+
+<!-- Carregamento dos pertences do banco de dados -->
+<script src="js/home.js"></script>
 
 </body>
 </html>

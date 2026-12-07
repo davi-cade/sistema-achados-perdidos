@@ -33,7 +33,7 @@ body {
     display: none;
 }
 
-.menu-superior{
+.menu-superior {
     display: flex;
     flex-direction: row;
     gap: 5px;
@@ -69,7 +69,8 @@ body {
 .menu-lateral nav a:hover {
     background-color: #eeeeee;
 }
-.header{
+
+.header {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -116,11 +117,14 @@ body {
 }
 
 .card-objeto {
-    display: block;
+    display: flex;
+    flex-direction: column;
     height: 400px;
     background-color: #d9d9d9;
     border-radius: 9px;
     text-decoration: none;
+    overflow: hidden;
+    color: #111;
 }
 
 .card-objeto:hover {
@@ -128,9 +132,35 @@ body {
 }
 
 .imagem-placeholder {
-    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 100%;
-    height: 100%;
+    flex: 1;
+    min-height: 0;
+    color: #666;
+}
+
+.imagem-pertence {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    object-fit: cover;
+}
+
+.informacoes-card {
+    background-color: white;
+    padding: 15px;
+}
+
+.informacoes-card h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.informacoes-card p {
+    font-size: 14px;
+    margin-top: 4px;
 }
 
 .ver-mais {
