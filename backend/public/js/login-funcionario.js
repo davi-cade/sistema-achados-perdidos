@@ -1,7 +1,6 @@
 
 const formulario = document.querySelector("form")
 
-// Realizando o login do funcionário
 formulario.addEventListener("submit", async function(evento) {
 
     evento.preventDefault()
@@ -29,13 +28,11 @@ formulario.addEventListener("submit", async function(evento) {
             return
         }
 
-        // Verificando o tipo de usuário
         if (resultado.usuario.tipo !== "funcionario") {
             alert("Esta área é exclusiva para funcionários.")
             return
         }
 
-        // Salvando os dados do funcionário logado
         localStorage.setItem(
             "usuario",
             JSON.stringify(resultado.usuario)

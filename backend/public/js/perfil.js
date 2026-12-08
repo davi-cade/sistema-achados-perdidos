@@ -1,5 +1,4 @@
 
-// Exibindo os dados do usuário que realizou o login
 function carregarPerfil() {
     if (!usuario) return
 
@@ -22,7 +21,6 @@ function carregarPerfil() {
         usuario.tipo === "funcionario" ? "Funcionário" : "Aluno"
 }
 
-// Identificando a situação do pertence
 function identificarSituacao(pertence) {
     if (pertence.status === "devolvido") {
         return "devolvido"
@@ -31,7 +29,6 @@ function identificarSituacao(pertence) {
     return pertence.tipo
 }
 
-// Criando um card para cada registro do usuário
 function criarRegistro(pertence) {
 
     const card = document.createElement("a")
@@ -54,7 +51,6 @@ function criarRegistro(pertence) {
     data.textContent =
         "Data: " + pertence.data.split("-").reverse().join("/")
 
-    // Exibindo a situação atual
     const situacao = identificarSituacao(pertence)
 
     const etiqueta = document.createElement("span")
@@ -75,7 +71,6 @@ function criarRegistro(pertence) {
     return card
 }
 
-// Consultando somente os registros do usuário logado
 async function carregarMeusRegistros() {
     if (!usuario) return
 
@@ -93,20 +88,17 @@ async function carregarMeusRegistros() {
 
         const registros = await resposta.json()
 
-        // Organizando do cadastro mais recente ao mais antigo
         registros.sort(function(a, b) {
             return b.id - a.id
         })
 
         lista.innerHTML = ""
 
-        // Verificando se o usuário possui registros
         if (registros.length === 0) {
             lista.textContent = "Você ainda não possui registros."
             return
         }
 
-        // Inserindo os cards na página
         for (const pertence of registros) {
             lista.append(criarRegistro(pertence))
         }
@@ -117,12 +109,10 @@ async function carregarMeusRegistros() {
     }
 }
 
-// Executando as funções ao abrir a página
 carregarPerfil()
 carregarMeusRegistros()
 
 
-// Exibindo a foto de perfil cadastrada
 if (usuario && usuario.foto) {
 
     const espacoFoto =

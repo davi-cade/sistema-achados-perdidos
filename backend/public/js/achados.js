@@ -1,5 +1,4 @@
 
-// Selecionando os elementos originais da página
 const lista = document.querySelector(".grade-objetos")
 const busca = document.querySelector(".campo-busca")
 const categorias = document.querySelectorAll(".categoria")
@@ -7,11 +6,9 @@ const categorias = document.querySelectorAll(".categoria")
 let pertences = []
 let categoriaSelecionada = "todos"
 
-// Verificando se o usuário acessou pelo link "ver mais"
 const parametros = new URLSearchParams(window.location.search)
 const feedCompleto = parametros.get("feed") === "todos"
 
-// Padronizando os textos para facilitar a pesquisa
 function normalizar(texto) {
     return String(texto || "")
         .normalize("NFD")
@@ -20,7 +17,6 @@ function normalizar(texto) {
         .trim()
 }
 
-// Identificando a situação atual do pertence
 function identificarSituacao(pertence) {
     if (pertence.status === "devolvido") {
         return "devolvido"
@@ -29,7 +25,6 @@ function identificarSituacao(pertence) {
     return pertence.tipo
 }
 
-// Criando os cards com os dados do banco
 function criarCard(pertence) {
     const card = document.createElement("a")
 
@@ -63,7 +58,6 @@ function criarCard(pertence) {
     const local = document.createElement("p")
     local.textContent = "Local: " + pertence.local
 
-    // Exibindo a situação do objeto
     const situacao = identificarSituacao(pertence)
 
     const etiqueta = document.createElement("p")
@@ -77,7 +71,6 @@ function criarCard(pertence) {
     return card
 }
 
-// Aplicando os filtros de categoria e pesquisa
 function filtrarPertences() {
     const pesquisa = normalizar(busca.value)
 
@@ -99,7 +92,6 @@ function filtrarPertences() {
         return categoriaCorreta && pesquisaCorreta
     })
 
-    // Exibindo os resultados sem modificar a ordem
     lista.innerHTML = ""
 
     if (resultado.length === 0) {
@@ -112,7 +104,6 @@ function filtrarPertences() {
     }
 }
 
-// Atualizando a categoria selecionada
 categorias.forEach(function(categoria) {
     categoria.addEventListener("click", function(evento) {
         evento.preventDefault()
@@ -131,10 +122,8 @@ categorias.forEach(function(categoria) {
     })
 })
 
-// Filtrando enquanto o usuário digita
 busca.addEventListener("input", filtrarPertences)
 
-// Consultando os registros do banco de dados
 async function carregarPertences() {
     if (!usuario) return
 
@@ -147,7 +136,6 @@ async function carregarPertences() {
 
         pertences = await resposta.json()
 
-        // Pelo menu original, mostramos somente os achados disponíveis
         if (!feedCompleto) {
             pertences = pertences.filter(function(pertence) {
                 return pertence.tipo === "encontrado" &&
@@ -157,7 +145,6 @@ async function carregarPertences() {
             document.title = "Achados e Perdidos - Todos os pertences"
         }
 
-        // Garantindo que o último cadastro apareça primeiro
         pertences.sort(function(a, b) {
             return b.id - a.id
         })

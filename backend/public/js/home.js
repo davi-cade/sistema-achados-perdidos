@@ -1,11 +1,9 @@
 
-// Selecionando os elementos da página
 const listaFeed = document.querySelector("#lista-feed")
 
 let registrosFeed = []
 let quantidadeExibida = 0
 
-// Identificando a situação do pertence
 function situacaoFeed(pertence) {
     if (pertence.status === "devolvido") {
         return "devolvido"
@@ -14,7 +12,6 @@ function situacaoFeed(pertence) {
     return pertence.tipo
 }
 
-// Criando os cards dinamicamente
 function criarCardFeed(pertence) {
     const card = document.createElement("a")
 
@@ -48,7 +45,6 @@ function criarCardFeed(pertence) {
     const local = document.createElement("p")
     local.textContent = "Local: " + pertence.local
 
-    // Exibindo a situação do objeto
     const situacao = situacaoFeed(pertence)
 
     const etiqueta = document.createElement("p")
@@ -62,7 +58,6 @@ function criarCardFeed(pertence) {
     return card
 }
 
-// Exibindo nove registros de cada vez
 function mostrarMais() {
     const proximos = registrosFeed.slice(
         quantidadeExibida,
@@ -76,7 +71,6 @@ function mostrarMais() {
     quantidadeExibida += proximos.length
 }
 
-// Buscando todos os registros do banco de dados
 async function carregarFeed() {
     if (!usuario) return
 
@@ -109,7 +103,6 @@ async function carregarFeed() {
 carregarFeed()
 
 
-// Acesso ao painel administrativo
 const linkAdmin = document.querySelector("#link-admin")
 
 if (linkAdmin && usuario && usuario.tipo === "funcionario") {

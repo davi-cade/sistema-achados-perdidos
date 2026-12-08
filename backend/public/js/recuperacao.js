@@ -1,10 +1,8 @@
 
-// Identificando a página atual
 const pagina = window.location.pathname.split("/").pop()
 
 const formulario = document.querySelector("form")
 
-// Função responsável por enviar requisições ao servidor
 async function enviarRequisicao(rota, dados) {
     const resposta = await fetch(rota, {
         method: "POST",
@@ -23,7 +21,6 @@ async function enviarRequisicao(rota, dados) {
     return resultado
 }
 
-// Executando quando o formulário for enviado
 formulario.addEventListener("submit", async function(evento) {
 
     evento.preventDefault()
@@ -33,7 +30,6 @@ formulario.addEventListener("submit", async function(evento) {
 
     try {
 
-        // Primeira etapa: solicitar o código
         if (pagina === "recuperar-senha.html") {
 
             const matricula =
@@ -60,7 +56,6 @@ formulario.addEventListener("submit", async function(evento) {
             window.location.href = "codigo-email.html"
         }
 
-        // Segunda etapa: validar o código
         else if (pagina === "codigo-email.html") {
 
             const codigo =
@@ -82,7 +77,6 @@ formulario.addEventListener("submit", async function(evento) {
             window.location.href = "nova-senha.html"
         }
 
-        // Terceira etapa: cadastrar a nova senha
         else if (pagina === "nova-senha.html") {
 
             const senha =
@@ -91,7 +85,6 @@ formulario.addEventListener("submit", async function(evento) {
             const confirmacao =
                 document.querySelector("#confirmar-senha").value
 
-            // Verificando se as duas senhas são iguais
             if (senha !== confirmacao) {
                 alert("As senhas não correspondem")
                 return
@@ -111,7 +104,6 @@ formulario.addEventListener("submit", async function(evento) {
                 }
             )
 
-            // Limpando os dados temporários da recuperação
             sessionStorage.removeItem("solicitacao")
             sessionStorage.removeItem("autorizacao")
             localStorage.removeItem("usuario")

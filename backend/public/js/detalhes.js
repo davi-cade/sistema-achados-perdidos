@@ -1,5 +1,4 @@
 
-// Obtendo o ID do pertence pela URL
 const idPertence = new URLSearchParams(
     window.location.search
 ).get("id")
@@ -8,7 +7,6 @@ const botaoAtualizar = document.querySelector("#atualizar")
 const botaoMeu = document.querySelector("#meu")
 const botaoConheco = document.querySelector("#conheco")
 
-// Consultando os dados do pertence
 async function carregarDetalhes() {
     if (!usuario) return
 
@@ -33,13 +31,11 @@ async function carregarDetalhes() {
         document.querySelector("#local").textContent =
             pertence.local
 
-        // Formatando a data
         const data = pertence.data.split("-").reverse().join("/")
 
         document.querySelector("#data").textContent =
             data + (pertence.horario ? " às " + pertence.horario : "")
 
-        // Identificando a situação atual
         const situacao = pertence.status === "devolvido"
             ? "devolvido"
             : pertence.tipo
@@ -47,7 +43,6 @@ async function carregarDetalhes() {
         document.querySelector("#situacao").textContent =
             situacao.charAt(0).toUpperCase() + situacao.slice(1)
 
-        // Exibindo a imagem quando existir
         if (pertence.imagem) {
             const imagem = document.createElement("img")
 
@@ -64,7 +59,6 @@ async function carregarDetalhes() {
             }
         }
 
-        // Exibindo as ações disponíveis
         botaoMeu.hidden = situacao !== "encontrado"
 
         botaoConheco.hidden = situacao === "devolvido"
@@ -73,7 +67,6 @@ async function carregarDetalhes() {
             ? "Encontrei o objeto"
             : "Conheço o dono"
 
-        // Mostrando o botão de atualização somente ao funcionário
         botaoAtualizar.hidden =
             usuario.tipo !== "funcionario" ||
             situacao === "devolvido"
@@ -97,7 +90,6 @@ async function carregarDetalhes() {
     }
 }
 
-// Atualizando a situação no banco de dados
 async function atualizarSituacao(status) {
 
     if (!confirm("Confirma marcar como " + status + "?")) {
@@ -135,7 +127,6 @@ async function atualizarSituacao(status) {
     }
 }
 
-// Orientando os alunos sobre a devolução
 botaoMeu.addEventListener("click", function() {
     alert("Procure a instituição para confirmar a propriedade.")
 })

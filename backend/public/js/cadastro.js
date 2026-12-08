@@ -1,7 +1,6 @@
 
 const formulario = document.querySelector("#form-cadastro")
 
-// Convertendo a foto para Base64
 function converterFoto(arquivo) {
     return new Promise(function(resolve, reject) {
 
@@ -17,7 +16,6 @@ function converterFoto(arquivo) {
     })
 }
 
-// Enviando os dados do cadastro
 formulario.addEventListener("submit", async function(evento) {
 
     evento.preventDefault()
@@ -30,19 +28,16 @@ formulario.addEventListener("submit", async function(evento) {
     const arquivo =
         document.querySelector("#foto").files[0]
 
-    // Verificando a confirmação da senha
     if (senha !== confirmacao) {
         alert("As senhas não correspondem")
         return
     }
 
-    // Verificando se o usuário selecionou uma foto
     if (!arquivo) {
         alert("Selecione uma foto de perfil")
         return
     }
 
-    // Verificando o formato da imagem
     const formatos = ["image/jpeg", "image/png", "image/webp"]
 
     if (!formatos.includes(arquivo.type)) {
@@ -50,7 +45,6 @@ formulario.addEventListener("submit", async function(evento) {
         return
     }
 
-    // Limitando a foto a 2 MB
     if (arquivo.size > 2 * 1024 * 1024) {
         alert("A foto deve possuir no máximo 2 MB")
         return
@@ -73,7 +67,6 @@ formulario.addEventListener("submit", async function(evento) {
             foto: foto
         }
 
-        // Enviando os dados ao Express
         const resposta = await fetch("/cadastro", {
             method: "POST",
             headers: {

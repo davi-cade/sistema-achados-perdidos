@@ -1,23 +1,16 @@
-// Selecionando o formulário de registro de perda
 const formulario = document.querySelector("#form-registro")
 
-// Executando a função quando o formulário for enviado
 formulario.addEventListener("submit", cadastraPerda)
 
-// Função responsável por cadastrar o pertence perdido
 async function cadastraPerda(evento) {
 
-    // Impedindo o recarregamento automático da página
     evento.preventDefault()
 
-    // Verificando se existe um usuário logado
     if (!usuario) {
         window.location.href = "index.html"
         return
     }
 
-    // Coletando os dados preenchidos no formulário
-    // Verificando a imagem selecionada
     const arquivo = document.querySelector("#imagem").files[0]
 
     if (!arquivo) {
@@ -47,19 +40,15 @@ async function cadastraPerda(evento) {
         usuario_id: usuario.id
     }
 
-    // Selecionando o botão de cadastro
     const botao = formulario.querySelector("button")
 
-    // Impedindo que o formulário seja enviado duas vezes
     botao.disabled = true
 
     try {
 
-        // Adicionando a imagem aos dados do pertence
         pertence.imagem = await converterImagem(arquivo)
 
 
-        // Enviando os dados para o back-end
         const resposta = await fetch("/pertences", {
             method: "POST",
             headers: {
@@ -68,34 +57,28 @@ async function cadastraPerda(evento) {
             body: JSON.stringify(pertence)
         })
 
-        // Convertendo a resposta do servidor em um objeto
         const resultado = await resposta.json()
 
-        // Verificando se ocorreu algum erro no cadastro
         if (!resposta.ok) {
             alert(resultado.mensagem)
             return
         }
 
-        // Redirecionando após o cadastro ser realizado
         window.location.href = "registro-realizado.html"
 
     } catch (erro) {
 
-        // Exibindo uma mensagem caso ocorra um erro
         alert("Não foi possível registrar o pertence")
 
         console.log(erro)
 
     } finally {
 
-        // Liberando novamente o botão de cadastro
         botao.disabled = false
     }
 }
 
 
-// Convertendo a imagem do pertence para Base64
 function converterImagem(arquivo) {
     return new Promise(function(resolve, reject) {
 

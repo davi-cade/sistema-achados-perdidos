@@ -5,7 +5,6 @@ const filtro = document.querySelector("#filtro")
 
 let pertences = []
 
-// Identificando a situação de um pertence
 function identificarSituacao(pertence) {
 
     if (pertence.status === "devolvido") {
@@ -15,7 +14,6 @@ function identificarSituacao(pertence) {
     return pertence.tipo
 }
 
-// Consultando os pertences cadastrados
 async function carregarPertences() {
 
     try {
@@ -28,7 +26,6 @@ async function carregarPertences() {
 
         pertences = await resposta.json()
 
-        // Ordenando do mais recente ao mais antigo
         pertences.sort(function(a, b) {
             return b.id - a.id
         })
@@ -41,13 +38,11 @@ async function carregarPertences() {
     }
 }
 
-// Criando os cards dos pertences
 function criarRegistro(pertence) {
 
     const card = document.createElement("div")
     card.className = "registro-item"
 
-    // Exibindo a foto do pertence
     if (pertence.imagem) {
 
         const imagem = document.createElement("img")
@@ -75,7 +70,6 @@ function criarRegistro(pertence) {
     data.textContent =
         "Data: " + pertence.data.split("-").reverse().join("/")
 
-    // Exibindo a situação atual
     const situacao = identificarSituacao(pertence)
 
     const etiqueta = document.createElement("span")
@@ -93,7 +87,6 @@ function criarRegistro(pertence) {
 
     acoes.append(detalhes)
 
-    // Criando os botões de confirmação
     if (situacao !== "devolvido") {
 
         const botao = document.createElement("button")
@@ -127,7 +120,6 @@ function criarRegistro(pertence) {
     return card
 }
 
-// Aplicando a pesquisa e o filtro
 function exibirPertences() {
 
     const pesquisa = busca.value.toLowerCase().trim()
@@ -157,7 +149,6 @@ function exibirPertences() {
     }
 }
 
-// Atualizando a situação no banco de dados
 async function atualizarSituacao(id, status, botao) {
 
     if (!usuario || usuario.tipo !== "funcionario") {
@@ -192,7 +183,6 @@ async function atualizarSituacao(id, status, botao) {
 
         alert(resultado.mensagem)
 
-        // Atualizando os registros exibidos
         await carregarPertences()
 
     } catch (erro) {
@@ -204,7 +194,6 @@ async function atualizarSituacao(id, status, botao) {
     }
 }
 
-// Verificando se o usuário possui acesso administrativo
 if (!usuario || usuario.tipo !== "funcionario") {
 
     window.location.replace("login-funcionario.html")
@@ -217,7 +206,6 @@ if (!usuario || usuario.tipo !== "funcionario") {
     document.querySelector("#matricula").textContent =
         usuario.matricula
 
-    // Exibindo a foto de perfil do funcionário
     if (usuario.foto) {
 
         const imagem = document.createElement("img")
