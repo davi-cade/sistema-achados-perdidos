@@ -1,3 +1,7 @@
+if (typeof usuario !== "undefined" && usuario && usuario.tipo === "funcionario") {
+    window.location.replace("admin.html")
+}
+
 
 const listaFeed = document.querySelector("#lista-feed")
 

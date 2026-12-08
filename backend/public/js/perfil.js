@@ -1,3 +1,7 @@
+if (typeof usuario !== "undefined" && usuario && usuario.tipo === "funcionario") {
+    window.location.replace("admin.html")
+}
+
 
 function carregarPerfil() {
     if (!usuario) return
