@@ -105,6 +105,16 @@ function criarRegistro(pertence) {
         })
 
         acoes.append(botao)
+
+        const botaoExcluir = document.createElement("button")
+        botaoExcluir.type = "button"
+        botaoExcluir.textContent = "Excluir"
+
+        botaoExcluir.addEventListener("click", function() {
+            excluirPertence(pertence.id, botaoExcluir)
+        })
+
+        acoes.append(botaoExcluir)
     }
 
     card.append(
@@ -223,4 +233,53 @@ if (!usuario || usuario.tipo !== "funcionario") {
     filtro.addEventListener("change", exibirPertences)
 
     carregarPertences()
+}
+
+
+async function excluirPertence(id, botao) {
+
+    if (!usuario || usuario.tipo !== "funcionario") {
+        return
+    }
+
+    if (!confirm("Deseja excluir este registro permanentemente?")) {
+        return
+    }
+
+    const senha = prompt("Confirme sua senha para excluir o registro:")
+
+    if (!senha) {
+        return
+    }
+
+    botao.disabled = true
+
+    try {
+
+        const resposta = await fetch("/pertences/" + id, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                matricula: usuario.matricula,
+                senha: senha
+            })
+        })
+
+        const resultado = await resposta.json()
+
+        alert(resultado.mensagem)
+
+        if (resposta.ok) {
+            await carregarPertences()
+        }
+
+    } catch (erro) {
+        alert("Não foi possível excluir o registro.")
+        console.log(erro)
+
+    } finally {
+        botao.disabled = false
+    }
 }

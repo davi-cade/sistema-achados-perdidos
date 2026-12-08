@@ -19,6 +19,7 @@ app.get('/pertences', obtem_pertences)
 app.post('/pertences', cadastra_pertences)
 app.get('/pertences/:id', obtem_pertence)
 app.put('/pertences/:id', atualiza_status)
+app.delete('/pertences/:id', exclui_pertence)
 app.post('/login', realiza_login)
 app.post('/cadastro', cadastra_usuario)
 app.post('/recuperar-senha', solicitar_recuperacao)
@@ -448,4 +449,54 @@ async function cadastra_usuario(req, res) {
 
         throw erro
     }
+}
+
+
+async function exclui_pertence(req, res) {
+
+    const db = await dbPromise
+
+    const id = req.params.id
+    const matricula = req.body.matricula
+    const senha = req.body.senha
+
+    const usuario = await db.get(
+        `SELECT id FROM usuarios
+        WHERE matricula COLLATE NOCASE = ?
+        AND senha_hash = ?
+        AND tipo = 'funcionario'`,
+        [matricula, senha]
+    )
+
+    if (!usuario) {
+        return res.status(403).json({
+            mensagem: "Credenciais de funcionário inválidas"
+        })
+    }
+
+    const pertence = await db.get(
+        "SELECT id, status FROM pertences WHERE id = ?",
+        [id]
+    )
+
+    if (!pertence) {
+        return res.status(404).json({
+            mensagem: "Pertence não encontrado"
+        })
+    }
+
+    const resultado = await db.run(
+        "DELETE FROM pertences WHERE id = ? AND status = 'pendente'",
+        [id]
+    )
+
+    if (resultado.changes === 0) {
+        return res.status(409).json({
+            mensagem: "Este registro não pode ser excluído"
+        })
+    }
+
+    return res.json({
+        mensagem: "Registro excluído com sucesso"
+    })
 }
