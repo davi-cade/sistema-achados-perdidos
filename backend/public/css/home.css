@@ -112,15 +112,15 @@ body {
 
 .lista-cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 18px;
 }
 
 .card-objeto {
     display: flex;
     flex-direction: column;
-    height: 400px;
-    background-color: #d9d9d9;
+    min-height: 300px;
+    background-color: #47722a;
     border-radius: 9px;
     text-decoration: none;
     overflow: hidden;
@@ -128,7 +128,7 @@ body {
 }
 
 .card-objeto:hover {
-    background-color: #cccccc;
+    border: solid 1px black;
 }
 
 .imagem-placeholder {
@@ -149,18 +149,20 @@ body {
 }
 
 .informacoes-card {
-    background-color: white;
+    background-color: 47722a;
     padding: 15px;
 }
 
 .informacoes-card h3 {
     font-size: 20px;
     margin-bottom: 5px;
+    color: white;
 }
 
 .informacoes-card p {
     font-size: 14px;
     margin-top: 4px;
+    color: white;
 }
 
 .ver-mais {
@@ -240,37 +242,61 @@ body {
     text-align: center;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1000px) {
     .logo img {
         width: 120px;
     }
-
     .apresentacao {
         padding: 40px 25px 25px;
     }
-
     .apresentacao h1 {
         font-size: 40px;
     }
-
     .secao-achados {
         padding-left: 25px;
         padding-right: 25px;
     }
-
     .lista-cards {
         gap: 12px;
+        grid-template-columns: repeat(3, 1fr);
     }
-
     .card-objeto {
-        height: 250px;
+        min-height: 350px;
     }
-
     .rodape {
         padding-left: 25px;
         padding-right: 25px;
     }
+    .rodape-colunas {
+        gap: 12px;
+    }
+}
 
+@media (max-width: 700px) {
+    .logo img {
+        width: 120px;
+    }
+    .apresentacao {
+        padding: 40px 25px 25px;
+    }
+    .apresentacao h1 {
+        font-size: 40px;
+    }
+    .secao-achados {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+    .lista-cards {
+        gap: 12px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .card-objeto {
+        height: 250px;
+    }
+    .rodape {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
     .rodape-colunas {
         gap: 12px;
     }
@@ -299,17 +325,17 @@ body {
 }
 
 .situacao-perdido {
-    background-color: #fbe2df;
+    background-color: #ff5c49;
     color: #932e26;
 }
 
 .situacao-encontrado {
-    background-color: #e2efd9;
+    background-color: #6eb63a;
     color: #315b20;
 }
 
 .situacao-devolvido {
-    background-color: #e0eaf9;
+    background-color: #4787e6;
     color: #234c82;
 }
 
