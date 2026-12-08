@@ -1,39 +1,19 @@
 
 import { dbPromise } from "./db.js"
 
-// Função responsável por cadastrar os usuários de teste
+// Cadastro inicial do funcionário
 async function popular_tabela_usuarios() {
     const db = await dbPromise
 
-    // Cadastrando Davi
     await db.run(
         `INSERT OR IGNORE INTO usuarios
         (nome, matricula, senha_hash, turma, telefone, email, tipo)
         VALUES (?, ?, ?, ?, ?, ?, ?)`,
-        ["Davi Cadé", "20261001", "123456", "ADS 3",
-        "87900000001", "davi@example.com", "aluno"]
+        ["Cauã Vinícius", "20252ADSGR0076", "123456", null,
+        null, "caua@example.com", "funcionario"]
     )
 
-    // Cadastrando Miguel
-    await db.run(
-        `INSERT OR IGNORE INTO usuarios
-        (nome, matricula, senha_hash, turma, telefone, email, tipo)
-        VALUES (?, ?, ?, ?, ?, ?, ?)`,
-        ["Miguel Moura", "20261002", "123456", "ADS 3",
-        "87900000002", "miguel@example.com", "aluno"]
-    )
-
-    // Cadastrando Cauã
-    await db.run(
-        `INSERT OR IGNORE INTO usuarios
-        (nome, matricula, senha_hash, turma, telefone, email, tipo)
-        VALUES (?, ?, ?, ?, ?, ?, ?)`,
-        ["Cauã Vinícius", "20261003", "123456", null,
-        "87900000003", "caua@example.com", "funcionario"]
-    )
-
-    // Exibindo uma mensagem no terminal
-    console.log("Usuários cadastrados com sucesso!")
+    console.log("Funcionário cadastrado com sucesso!")
 }
 
 async function criar_tabela_pertences() {
